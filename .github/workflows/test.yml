@@ -1,0 +1,26 @@
+name: Test
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  llm-api:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: LiteLLM'i kur
+        run: pip install "litellm[proxy]==1.109.1"
+      - name: Betiklerin söz dizimini kontrol et
+        run: |
+          python -m py_compile video-yap.py llm-api/dene.py
+          bash -n bulut-kurulum.sh llm-api/baslat.sh
+      - name: LLM API testleri
+        run: python -m unittest tests.test_llm_api -v
+      - name: Hata olursa proxy kaydını göster
+        if: failure()
+        run: cat tests/litellm-test.log || true
