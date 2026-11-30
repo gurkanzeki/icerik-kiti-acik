@@ -3,3 +3,4 @@ cikti/
 __pycache__/
 remotion-video/public/*.wav
 remotion-video/out/
+tests/litellm-test.log

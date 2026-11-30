@@ -4,7 +4,7 @@ $ErrorActionPreference = "Stop"
 $dir = $PSScriptRoot
 
 Write-Host "1/4  LiteLLM kuruluyor..." -ForegroundColor Cyan
-python -m pip install --quiet "litellm[proxy]"
+python -m pip install --quiet "litellm[proxy]==1.109.1"
 
 if (-not $env:ANTHROPIC_API_KEY -and -not [Environment]::GetEnvironmentVariable("ANTHROPIC_API_KEY", "User")) {
     Write-Host "2/4  Anthropic API anahtarini yapistir (ekranda gorunmez), Enter'a bas:" -ForegroundColor Cyan

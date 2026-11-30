@@ -54,3 +54,13 @@ print(c.chat.completions.create(model="claude-sonnet",
 Claude Code bulut oturumunda `api.anthropic.com` için kullanıcı anahtarı kaydedilemiyor
 (oturumun kendisi yönetiyor). Claude'u proxy üzerinden kullanmak için proxy'yi kendi
 bilgisayarında çalıştır. OpenAI/Gemini anahtarları bulutta ortamın ağ sırrı olarak eklenebilir.
+
+## Test
+
+```bash
+python3 -m unittest tests.test_llm_api -v
+```
+
+Gerçek anahtar ve internet gerekmez: `config.yaml`'ın kopyasında her model sahte cevap verir.
+Test, 5 modelin listelendiğini, her birinin cevap verdiğini ve şifresiz isteğin reddedildiğini doğrular.
+GitHub'da her gönderimde otomatik çalışır (`.github/workflows/test.yml`).
