@@ -7,3 +7,4 @@ dist/
 .env
 out/
 whisper.cpp/
+tests/litellm-test.log
