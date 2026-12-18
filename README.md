@@ -28,7 +28,7 @@ Seçenekler: `--renk "#1F4FD8"` (vurgu rengi), `--model medium` (daha doğru alt
 | `llm-api/` | LiteLLM proxy: Claude/GPT/Gemini tek adreste (`localhost:4000`) |
 | `remotion-video/` | Remotion projesi; Shorts şablonu `src/Shorts.tsx` |
 | `ayarlar/CLAUDE.md` | Kişisel Claude tercihleri → `~/.claude/CLAUDE.md` |
-| `skills/` | 17 Claude Code becerisi (5'i kendi Türkçe skill'lerim) → `~/.claude/skills/` |
+| `skills/` | 34 Claude Code becerisi (5'i kendi Türkçe skill'lerim) → `~/.claude/skills/` |
 | `kur.ps1` / `bulut-kurulum.sh` | Windows / bulut kurulumu |
 | `bilgisayar/` | Windows'ta saatlik GitHub ↔ bilgisayar eşitlemesi |
 | `stil-kutuphanesi/` | Stil, efekt ve hareket tarifleri |

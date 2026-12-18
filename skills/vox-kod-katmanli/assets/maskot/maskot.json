@@ -1,0 +1,87 @@
+{
+ "aciklama": "Kullanıcının kâğıt figürü (kanal maskotu). Gazete kâğıdı desenli biker ceket, beyaz tişört, koyu kot. Yeşil perdeden kesilmiş PNG'ler; ham/ klasöründe yeşil perdeli orijinaller.",
+ "bayrak_yazisi": "gurkanzekipost",
+ "referans_foto_media_id": [
+  "42e74513-8195-4ed7-a57e-a5a3bbfc646f",
+  "50968e27-c2ea-4d6d-b6e2-b59fcfefef95",
+  "721fe544-c520-4fea-a2f9-7d348407215b"
+ ],
+ "yeni_poz_uretimi": "nano_banana_pro, 9:16, image_references = [poz job id'lerinden biri (yüz/ceket tutarlılığı), referans fotolar]; prompt: 'Exactly the same papercraft man and newspaper-paper jacket as in the first reference ... Floating isolated figure: NO table, NO floor ... pure chroma-key green (#00FF00)'",
+ "pozlar": {
+  "kosu_bayrak": {
+   "job": "c67ce235-bbc7-4b62-aa18-18f432323984",
+   "png": "kosu_bayrak.webp",
+   "video": "kosu_gazete_yesil.mp4",
+   "kullanim": "açılış koşusu (bayrak kodla: kosucu())"
+  },
+  "gosterme": {
+   "job": "a5f245f8-0b71-4d39-bb08-2b8ac6cd45df",
+   "png": "gosterme.webp",
+   "kullanim": "bir rakamı/haritayı gösterirken, sağa işaret"
+  },
+  "el_sallama": {
+   "job": "728a28fc-5331-4773-9e28-a0968927689b",
+   "png": "el_sallama.webp",
+   "kullanim": "selam / kapanış / 'takip et'"
+  },
+  "buyutec": {
+   "job": "9ce5bc5e-7282-4257-8a5e-ef07f70e6da7",
+   "png": "buyutec.webp",
+   "kullanim": "kanıt inceleme, 'yakından bakalım'"
+  },
+  "dusunme": {
+   "job": "ed402239-e009-4fa9-93f0-56840a0d6eba",
+   "png": "dusunme.webp",
+   "kullanim": "soru anı, 'peki neden?'"
+  },
+  "saskin": {
+   "job": "615f1820-d9e9-47d8-b010-a1937c07d801",
+   "png": "saskin.webp",
+   "kullanim": "şok edici rakam, KAPAK görseli"
+  },
+  "gazete_okuma": {
+   "job": "a9251152-9f80-46d8-bed4-939dbfb0fdea",
+   "png": "gazete_okuma.webp",
+   "kullanim": "tarihsel kaynak / haber anlatımı"
+  },
+  "megafon": {
+   "job": "790fd9c8-0769-45f6-9d36-c890a42bb105",
+   "png": "megafon.webp",
+   "kullanim": "duyuru, tez cümlesi, CTA"
+  },
+  "zafer_bayrak": {
+   "job": "a45fa98d-c397-41c8-81fa-c32971bb141a",
+   "png": "zafer_bayrak.webp",
+   "kullanim": "kapanış, bayrağı dik (bayrak kodla eklenir)"
+  },
+  "yuruyus": {
+   "job": "2713d75f-ef52-40a9-9722-75cec0bc2896",
+   "png": "yuruyus.webp",
+   "kullanim": "sahnede yürüme (Sahne yol=..., yuru=True)"
+  },
+  "uzgun": {
+   "job": "8fbb625b-8110-47b1-a93c-0404f83bc523",
+   "png": "uzgun.webp",
+   "kullanim": "hüzünlü an, kayıp/acı rakamı (duygu kamerası huzun ile)"
+  },
+  "cekme": {
+   "job": "0f647a85-9f4a-4d0e-8a87-52b06bc51056",
+   "png": "cekme.webp",
+   "kullanim": "gecis_cek: yeni sayfayı çekip getirir"
+  },
+  "saygi": {
+   "job": "6a725e1f-e844-4a96-8111-485ea6f58a18",
+   "png": "saygi.webp",
+   "kullanim": "saygı duruşu, şapka göğüste, baş eğik — yas/anma konuları açılışı (bayrakla koşu yerine)"
+  },
+  "mum_yakma": {
+   "job": "ed0a8222-2624-4f34-938f-122951a3a36a",
+   "png": "mum_yakma.webp",
+   "kullanim": "diz çöküp anma mumu yakar — anma/kapanış"
+  }
+ },
+ "eski": {
+  "ben_kosu_yesil.mp4": "ilk versiyon (deri ceket) koşu döngüsü"
+ },
+ "ton_kurali": "Yas, soykırım, felaket konularında maskot bayrakla KOŞMAZ; saygi / uzgun / mum_yakma pozlarıyla sessiz tanık olur."
+}

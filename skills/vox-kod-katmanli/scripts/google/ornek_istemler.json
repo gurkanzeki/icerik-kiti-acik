@@ -1,0 +1,43 @@
+{
+ "sahne": {
+  "s01_fatura": "A wax-sealed antique invoice envelope and a tall stack of yellowed bond certificates with ornate engraved borders, tied with red string, lying on a dark wooden desk; a brass desk lamp casts a pool of light; collage layers of torn ledger paper around it.",
+  "s02_iki_savas": "Split composition: left half a 1916 trench collage of cut-out archival soldiers in barbed wire and mud, right half a 1940s ruined city skyline in cut paper; between them a paper invoice burning at its edge, smoke curling upward joining both halves.",
+  "s03_aynali_salon": "The Hall of Mirrors at Versailles rebuilt as a deep paper diorama: tall arched mirrors of silvered foil paper, cut-paper crystal chandeliers in perspective, gilded paper pilasters, a long green-cloth treaty table at the center with tiny cut-out archival figures of diplomats in frock coats and top hats.",
+  "s04_antlasma": "Close-up on a long treaty table: a multi-page parchment treaty with a red wax seal and a fountain pen, a torn paper map of Germany beside it with a jagged piece being ripped away by an unseen hand, long dramatic shadows of standing figures falling across the paper.",
+  "s05_somurge_ordu": "A torn paper world map with African and Pacific colony shapes peeling off and fluttering away like leaves; in the foreground a row of tiny cut-out archival soldiers shrinking in size into the distance; a heap of embossed gold coins piled on the right.",
+  "s06_hali": "An ornate oriental rug in a dim room, one corner lifted up, beneath it a messy pile of crumpled papers, torn documents, a broken medal and a cracked crown being swept under by a cut-paper broom; dramatic low lamp light.",
+  "s07_brandenburg": "The Brandenburg Gate in December 1918 as a cut-paper diorama, columns of returning cut-out archival soldiers marching through it with flowers in rifles, cheering crowds in halftone, grey winter sky of torn paper.",
+  "s08_hancer": "A large paper-craft dagger plunged into the back of a cut-out archival soldier silhouette seen from behind, his long shadow stretched on a torn newspaper floor, ominous red light from one side, layered torn paper shadows.",
+  "s09_ruhr": "The Ruhr valley 1923 as a paper diorama: cut-paper smokestacks and steel factories, French soldiers in cut-out archival photos standing guard with bayonets, idle workers with arms crossed, sooty grey and rust palette.",
+  "s10_soba": "A cast-iron kitchen stove with its door open, inside flames made of cut orange and red paper consuming bundles of old banknotes; a cut-out archival woman feeding banknotes into it; a tiny loaf of bread on an empty table nearby; warm firelight.",
+  "s11_isizler": "A long queue of cut-out archival unemployed men in flat caps and coats lining up along a brick wall in 1930s Berlin, collage layers, rain-grey sky of torn paper, puddles of foil paper reflecting them.",
+  "s12_ren": "A cut-paper diorama of the Hohenzollern bridge over the Rhine river at Cologne in March 1936, a column of tiny cut-out archival soldiers marching across the bridge, a paper river of teal tissue with ripples, the Cologne Cathedral with its two tall gothic spires on the far bank, early spring dawn light.",
+  "s13_kum_saati": "A large antique hourglass made of paper and glass-like cellophane on a desk next to a telephone and a pocket watch, sand running, nervous dramatic light, crumpled telegram papers around.",
+  "s14_munih": "An airfield in 1938 as a paper diorama: a twin-engine propeller airliner of cut paper, a cut-out archival figure in a long coat holding up a small sheet of paper and a black umbrella, a crowd of tiny figures cheering, overcast sky.",
+  "s15_barut": "A wooden gunpowder barrel on a paper floor, a single large struck match with a bright flame held above it, behind it a huge crowd of cut-out archival halftone people with raised arms in a stadium-like rally, red and black palette.",
+  "s16_takvim": "A wall tear-off calendar with pages flying off in a whirlwind, each page a blank cream sheet, beneath it a torn map of Poland and Europe with cut-paper tanks rolling in, smoke columns, early morning light.",
+  "s17_final": "The same ornate oriental rug as before now bulging with a huge mound of papers underneath, papers spilling out of every edge, an old invoice envelope on top of the bulge, a single lamp light, melancholy dim atmosphere."
+ },
+ "sayfa": {
+  "p1919": "A full aged 1919 European broadsheet newspaper front page filling the frame, top 20% is a blank cream masthead band with nothing printed, below it dense illegible columns of tiny print, one large engraved illustration of the Hall of Mirrors signing ceremony, coffee stains, folds, foxing, torn edges. No readable text, no letters, no numbers, all print is illegible texture.",
+  "p1923": "A full aged 1923 German broadsheet newspaper front page filling the frame, top 20% is a blank cream masthead band with nothing printed, below it dense illegible columns of tiny print, one large engraved illustration of people carrying banknotes in a basket, stains, folds, torn edges. No readable text, no letters, no numbers, all print is illegible texture.",
+  "p1933": "A full aged 1930s European broadsheet newspaper front page filling the frame, top 20% is a blank cream masthead band with nothing printed, below it dense illegible columns, one large halftone photo of a massive political rally with banners (banners blank, no symbols), stains, folds. No readable text, no letters, no numbers, no symbols.",
+  "p1939": "A full aged September 1939 broadsheet newspaper front page filling the frame, top 20% is a blank cream masthead band with nothing printed, below it dense illegible columns, one large engraved illustration of a map with arrows and tanks, burn marks, stains, folds, torn edges. No readable text, no letters, no numbers, all print is illegible texture."
+ },
+ "obje": {
+  "o_zarf": "an old wax-sealed invoice envelope with a red wax seal, slightly bent",
+  "o_antlasma": "a thick bound treaty document with a red ribbon and red wax seal, and a black fountain pen lying across it",
+  "o_altin": "a tall stack of embossed gold coins with a few coins spilling",
+  "o_harita": "a jagged torn-out piece of a paper map, shaped like a territory chunk, sepia with faint teal rivers",
+  "o_hancer": "a long paper-craft dagger with a dark grip, blade made of silver foil paper",
+  "o_banknot": "a thick brick of old banknote bundles tied with paper bands, banknotes are blank engraved patterns with no numbers",
+  "o_ekmek": "a single small round loaf of bread made of brown kraft paper",
+  "o_semsiye": "a closed black umbrella with a curved wooden handle",
+  "o_kibrit": "a single large wooden match stick, unlit, red head",
+  "o_firca": "an old straw broom",
+  "o_asker": "a full-body cut-out archival halftone photo figure of a 1918 German infantry soldier in a long coat and steel helmet, walking pose, mounted on cardboard like a paper puppet",
+  "o_diplomat": "a full-body cut-out archival halftone photo figure of a 1919 diplomat in a frock coat and top hat, walking pose, mounted on cardboard like a paper puppet",
+  "o_issiz": "a full-body cut-out archival halftone photo figure of a 1930s unemployed man in a flat cap and worn coat, standing with hands in pockets, mounted on cardboard",
+  "o_barut": "a small wooden gunpowder barrel with iron hoops"
+ }
+}
