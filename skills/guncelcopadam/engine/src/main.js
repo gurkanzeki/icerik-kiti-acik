@@ -8,8 +8,13 @@ THREE.ColorManagement.enabled = false;
 const q = new URLSearchParams(location.search);
 const STORY = q.get('story') || 'laleden-yapay-zekaya';
 const SCALE = parseFloat(q.get('scale') || '1');
-const W = Math.round(1920 * SCALE), H = Math.round(1080 * SCALE);
 
+const base = `/stories/${STORY}/`;
+const story = await import(base + 'story.js');
+// frame size: a story may export W, H (e.g. 1080 x 1920 for a vertical film); default 16:9
+const BW = story.W || 1920, BH = story.H || 1080;
+const W = Math.round(BW * SCALE), H = Math.round(BH * SCALE);
+const { setFrame } = await import('./kit.js'); setFrame(BW, BH);
 const glc = document.getElementById('gl'), out = document.getElementById('out');
 glc.width = W; glc.height = H; out.width = W; out.height = H;
 const renderer = new THREE.WebGLRenderer({ canvas: glc, antialias: true, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
@@ -18,8 +23,6 @@ renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
 renderer.toneMapping = THREE.NoToneMapping;
 const g = out.getContext('2d');
 
-const base = `/stories/${STORY}/`;
-const story = await import(base + 'story.js');
 const scene = new THREE.Scene();
 const cam = new THREE.PerspectiveCamera(35, W / H, .05, 600);
 const ctx = { THREE, scene, cam, renderer, W, H, S: SCALE, fps: story.FPS || 30, base };
@@ -31,7 +34,7 @@ window.render = (t) => {
   cam.near = look.near ?? .05; cam.far = look.far ?? 600; cam.updateProjectionMatrix();
   post.render(scene, cam, look, t);
   g.globalAlpha = 1; g.drawImage(glc, 0, 0);
-  if (story.overlay) { g.save(); g.scale(W / 1920, H / 1080); story.overlay(g, t, ctx, look); g.restore(); }
+  if (story.overlay) { g.save(); g.scale(W / BW, H / BH); story.overlay(g, t, ctx, look); g.restore(); }
 };
 window.__meta = { DUR: story.DUR, FPS: story.FPS || 30, NAME: story.NAME || STORY, W, H, CUES: story.CUES || [], LINES: story.LINES || [], SHOTS: story.SHOTS || [], QUIET: story.QUIET || [] };
 window.__ready = true;

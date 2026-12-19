@@ -1,6 +1,6 @@
 ---
 name: guncelcopadam
-description: Kâğıt kuklalı para hikâyesi stilinde 16:9 film üretir (karanlık açılış, sahne başına tek sıcak ışık, durmayan kamera, siyah ekranda harf harf yazılan kartlar, 3D setlerde düz 2D kukla kartlar; Paper Billions kanalının görünümünden ölçülerek kuruldu). three.js ve Canvas 2D kullanır, kareleri tek tek yakalar. Kullanıcı "bu stille şu konuda bir video yap", "para hikâyesi animasyonu", "kâğıt kukla stili", "Paper Billions tarzı" "para-stili motoruna yeni hikâye" ya da "guncelcopadam" / "güncel çöp adam" istediğinde kullan.
+description: Kâğıt kuklalı para hikâyesi stilinde 16:9 ya da dikey 9:16 film üretir (karanlık açılış, sahne başına tek sıcak ışık, durmayan kamera, siyah ekranda harf harf yazılan kartlar, 3D setlerde düz 2D kukla kartlar; Paper Billions kanalının görünümünden ölçülerek kuruldu). three.js ve Canvas 2D kullanır, kareleri tek tek yakalar. Kullanıcı "bu stille şu konuda bir video yap", "para hikâyesi animasyonu", "kâğıt kukla stili", "Paper Billions tarzı" "para-stili motoruna yeni hikâye" ya da "guncelcopadam" / "güncel çöp adam" istediğinde kullan.
 ---
 
 # para-stili
@@ -88,7 +88,7 @@ başlamadan önce onu baştan sona oku.
     cd engine
     node render.mjs <ad> --cues                 # audio/cues.json: ses işaretleri ve satır zamanları
     python audio/mix.py ../stories/<ad>          # audio/mix.wav
-    node render.mjs <ad> --name=<ad>_v1          # out/<ad>_v1.mp4, 1920×1080, 30 kare/sn, sesli
+    node render.mjs <ad> --name=<ad>_v1          # out/<ad>_v1.mp4, 1920×1080 (ya da story.js W×H), 30 kare/sn, sesli
     ```
     Taslak için `--scale=0.5`, bir parça için `--from=10 --to=16`.
 
@@ -119,13 +119,28 @@ başlamadan önce onu baştan sona oku.
 Örnek filmin `story.js` dosyası bir şey daha yapıyor. Son ses daha önce kurulmuş zaman çizelgesine sığmadı, bu yüzden film
 `zaman.js` ile yer yer biraz yavaş oynuyor (`oldOf`, `newOf`). Yeni filmde buna gerek yok: şablonda zaman haritası yok.
 
+### Dikey video (9:16)
+
+`story.js` içinde `export const W = 1080, H = 1920;` yaz. Motor kare boyunu buradan alır; yazı kartı, bölüm kartı ve son kat
+bu boya göre ölçeklenir. Yazmazsan film 1920×1080 olur. Örnek: `stories/sokrates/` (132 sn, dikey biyografi).
+- `overlay` içindeki koordinatlar artık 1080×1920 birimdir. Etiketleri y 250–560, isim etiketlerini y ~1440 civarına koy;
+  alttaki ~%20'yi boş bırak (platform yazıları oraya biner).
+- Kart metninde `\n` satır kırar: dar karede uzun cümleyi iki satıra böl.
+- Kamera: fov 44–54, kuklalar karenin ortasında.
+- Uzun render'ı parçalara bölüp paralel çalıştır (`--from` / `--to`), sonra görüntü akışlarını `ffmpeg -f concat -c copy`
+  ile birleştir ve `audio/mix.wav` sesini ekle.
+- `stories/sokrates/araclar/zaman.py`: plan ve satır zamanlarını gerçek ses sürelerinden (`voice/sureler.json`) yeniden
+  kurar, satırların çakışmadığını denetler.
+- Satırları kırparken `silenceremove` kullanma: cümle sonundaki kısık heceleri de keser. Sesin başladığı ve bittiği yeri ölç,
+  başa ~,03 sn, sona ~,22 sn pay bırak, sona kısa bir fade ekle.
+
 ## Sahne modülü (`shots/<mod>.js`)
 
 ```js
 export async function setup(ctx, G) {}        // her şeyi G grubunun içine kur. ctx = { THREE, scene, cam, renderer, W, H, S, fps, base }
 export function frame(tl, ctx, G, info) {}    // tl = planın başından beri geçen sn. info = { id, mod, v, t0, t1, dur, t (mutlak), prev, next }
                                               // her karede kameranın TAMAMINI kur (pos, look, fov), canlandır, bir look {} döndür
-export function overlay(g, tl, ctx, info) {}  // isteğe bağlı: son kattan sonra 2D, 1920×1080 birimle (etiketler, isimler)
+export function overlay(g, tl, ctx, info) {}  // isteğe bağlı: son kattan sonra 2D, kare birimiyle: 1920×1080 ya da W×H (etiketler, isimler)
 export const CUES = [{ t, k, v, dur, g }];    // isteğe bağlı ses işaretleri; t planın başına göre, v = yalnız o varyantta
                                               // ya da bir fonksiyon: CUES = info => [...] (planın bilgisine göre)
 ```

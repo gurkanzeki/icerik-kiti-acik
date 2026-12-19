@@ -121,26 +121,33 @@ export function candlePaint(g, w, h, t = 0) {
 }
 
 // ---------------------------------------------------------------- overlay pieces (1920 x 1080 space, after post)
+// overlay frame size (1920 x 1080 unless the story sets W, H; main.js calls setFrame)
+export const FRAME = { w: 1920, h: 1080 };
+export function setFrame(w, h) { FRAME.w = w; FRAME.h = h; }
 // typed card: black screen, one line typed in tl in [start, start + dur], then held. Returns the number of visible chars.
-export function typeCard(g, text, tl, { start = .1, dur = 1.3, size = 112, y = 540, col = '#f3ead8' } = {}) {
-  g.fillStyle = '#000'; g.fillRect(0, 0, 1920, 1080);
+// a '\n' in the text breaks the line (vertical frames); typing runs across the lines in order
+export function typeCard(g, text, tl, { start = .1, dur = 1.3, size = 112, y = FRAME.h / 2, col = '#f3ead8' } = {}) {
+  g.fillStyle = '#000'; g.fillRect(0, 0, FRAME.w, FRAME.h);
   const n = Math.round(clamp01((tl - start) / dur) * text.length);
-  g.font = `700 ${size}px ${FONTS.card}`; g.textBaseline = 'middle';
-  const full = g.measureText(text).width, x0 = 960 - full / 2;
-  g.fillStyle = col; g.textAlign = 'left'; g.fillText(text.slice(0, n), x0, y);
+  g.font = `700 ${size}px ${FONTS.card}`; g.textBaseline = 'middle'; g.fillStyle = col; g.textAlign = 'left';
+  const rows = text.split('\n'), lh = size * 1.25; let used = 0;
+  rows.forEach((row, i) => {
+    const full = g.measureText(row).width, x0 = FRAME.w / 2 - full / 2, k = Math.max(0, Math.min(row.length, n - used));
+    g.fillText(row.slice(0, k), x0, y + (i - (rows.length - 1) / 2) * lh); used += row.length + 1;
+  });
   return n;
 }
 // times (relative to the card start) at which each character appears: for typing ticks in the mix
 export function typeTimes(text, { start = .3, dur = 1.3 } = {}) {
-  const out = []; for (let i = 1; i <= text.length; i++) if (text[i - 1] !== ' ') out.push(start + (i - .5) / text.length * dur); return out;
+  const out = []; for (let i = 1; i <= text.length; i++) if (text[i - 1] !== ' ' && text[i - 1] !== '\n') out.push(start + (i - .5) / text.length * dur); return out;
 }
 // chapter card: appears at once (no typing), small amber number line + big cream title + a hand-drawn underline
 export function chapterCard(g, num, title, tl) {
-  g.fillStyle = '#000'; g.fillRect(0, 0, 1920, 1080);
-  g.save(); g.translate(960, 540);          // static: the reference's chapter card does not move
+  g.fillStyle = '#000'; g.fillRect(0, 0, FRAME.w, FRAME.h);
+  g.save(); g.translate(FRAME.w / 2, FRAME.h / 2);          // static: the reference's chapter card does not move
   g.textAlign = 'center'; g.textBaseline = 'middle';
   g.font = `700 44px ${FONTS.ui}`; g.letterSpacing = '12px'; g.fillStyle = PAL.amber; g.fillText(num, 0, -118);
-  g.letterSpacing = '0px'; g.font = `700 138px ${FONTS.card}`; g.fillStyle = PAL.cream; g.fillText(title, 0, 10);
+  g.letterSpacing = '0px'; g.font = `700 ${Math.min(138, FRAME.w * .09)}px ${FONTS.card}`; g.fillStyle = PAL.cream; g.fillText(title, 0, 10);
   const w = g.measureText(title).width; g.strokeStyle = PAL.amber; g.lineWidth = 5; g.lineCap = 'round';
   g.lineWidth = 6; g.beginPath(); g.moveTo(-w * .42, 112); g.bezierCurveTo(-w * .1, 104, w * .15, 120, w * .42, 108); g.stroke();
   g.restore();
