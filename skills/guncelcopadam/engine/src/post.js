@@ -141,7 +141,7 @@ export class Post {
   // look: { focus, coc (px at 1080 high), range, nearK, bloom, bloomAt, sat, contrast, lift, gain, tint, vignette, vigSize,
   //         flash, grain, fade, bg (clear colour), smear [px x, px y] (whip blur at 1080p), shift [u, v] (picture slide) }
   render(scene, cam, look = {}, t = 0) {
-    const r = this.r, sy = this.H / 1080;
+    const r = this.r, sy = Math.min(this.W, this.H) / 1080;   // px values are given for the short side of 1080
     // 1. colour
     r.setClearColor(new THREE.Color(look.bg ?? '#000000'), 1);
     r.setRenderTarget(this.rtCol); r.clear(); r.render(scene, cam);
